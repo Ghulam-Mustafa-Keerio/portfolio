@@ -1,63 +1,27 @@
 export interface SkillCategory {
   name: string;
-  skills: Skill[];
-}
-
-export interface Skill {
-  name: string;
-  level: number; // 1-100
-  icon?: string;
+  skills: string[];
 }
 
 export const skillCategories: SkillCategory[] = [
   {
     name: 'Machine Learning & AI',
-    skills: [
-      { name: 'PyTorch', level: 90 },
-      { name: 'TensorFlow', level: 85 },
-      { name: 'Scikit-learn', level: 95 },
-      { name: 'Deep Learning', level: 90 },
-      { name: 'Computer Vision', level: 80 },
-    ],
+    skills: ['PyTorch', 'TensorFlow', 'scikit-learn', 'Machine Learning', 'Deep Learning', 'Model Evaluation'],
   },
   {
     name: 'Data Science',
-    skills: [
-      { name: 'Pandas', level: 95 },
-      { name: 'NumPy', level: 95 },
-      { name: 'Matplotlib', level: 90 },
-      { name: 'Seaborn', level: 85 },
-      { name: 'Data Analysis', level: 90 },
-    ],
+    skills: ['Python', 'Pandas', 'NumPy', 'Exploratory Data Analysis', 'Data Visualization', 'Statistics'],
   },
   {
-    name: 'Audio & NLP',
-    skills: [
-      { name: 'Librosa', level: 90 },
-      { name: 'NLTK', level: 85 },
-      { name: 'SpaCy', level: 80 },
-      { name: 'Transformers', level: 85 },
-      { name: 'Speech Processing', level: 90 },
-    ],
+    name: 'NLP & Generative AI',
+    skills: ['Hugging Face Transformers', 'LLM Applications', 'RAG', 'Text Classification', 'LangChain'],
   },
   {
-    name: 'Full-Stack Development',
-    skills: [
-      { name: 'TypeScript', level: 85 },
-      { name: 'React', level: 85 },
-      { name: 'Next.js', level: 80 },
-      { name: 'Flask', level: 85 },
-      { name: 'FastAPI', level: 80 },
-    ],
+    name: 'Backend & Application Development',
+    skills: ['FastAPI', 'REST APIs', 'WebSockets', 'TypeScript', 'React', 'Next.js'],
   },
   {
-    name: 'Cloud & DevOps',
-    skills: [
-      { name: 'Firebase', level: 80 },
-      { name: 'Docker', level: 75 },
-      { name: 'Git', level: 90 },
-      { name: 'Linux', level: 85 },
-      { name: 'CI/CD', level: 75 },
-    ],
+    name: 'Tools & Deployment',
+    skills: ['Docker', 'Git', 'Linux', 'SQL', 'MLflow', 'Cloud Deployment'],
   },
 ];
