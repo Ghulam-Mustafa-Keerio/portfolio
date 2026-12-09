@@ -1,244 +1,79 @@
 'use client';
 
-import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
-import { FiMail, FiGithub, FiLinkedin, FiSend } from 'react-icons/fi';
+import { useRef } from 'react';
+import { FiGithub, FiLinkedin, FiExternalLink } from 'react-icons/fi';
+
+const contactLinks = [
+  {
+    label: 'GitHub',
+    value: '@Ghulam-Mustafa-Keerio',
+    href: 'https://github.com/Ghulam-Mustafa-Keerio',
+    description: 'Explore source code, project documentation, and engineering work.',
+    icon: FiGithub,
+  },
+  {
+    label: 'LinkedIn',
+    value: 'Ghulam Mustafa',
+    href: 'https://www.linkedin.com/in/ghulammustafakeerio',
+    description: 'Connect about AI engineering, collaboration, and professional opportunities.',
+    icon: FiLinkedin,
+  },
+];
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: '',
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
-
-  const ref = useRef(null);
+  const ref = useRef<HTMLElement | null>(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate form submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitStatus('success');
-      setFormData({ name: '', email: '', message: '' });
-      
-      setTimeout(() => {
-        setSubmitStatus('idle');
-      }, 3000);
-    }, 1000);
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  const contactInfo = [
-    {
-      icon: FiMail,
-      label: 'Email',
-      value: 'contact@ghulamkeerio.com',
-      href: 'mailto:contact@ghulamkeerio.com',
-      gradient: 'from-blue-500 to-blue-600',
-    },
-    {
-      icon: FiGithub,
-      label: 'GitHub',
-      value: '@Ghulam-Mustafa-Keerio',
-      href: 'https://github.com/Ghulam-Mustafa-Keerio',
-      gradient: 'from-purple-500 to-purple-600',
-    },
-    {
-      icon: FiLinkedin,
-      label: 'LinkedIn',
-      value: 'Ghulam Mustafa Keerio',
-      href: 'https://linkedin.com/in/ghulam-mustafa-keerio',
-      gradient: 'from-blue-500 to-cyan-600',
-    },
-  ];
 
   return (
     <section
       id="contact"
       ref={ref}
-      className="py-20 bg-gradient-to-b from-white to-blue-50/20 dark:from-[#0a0a0a] dark:to-slate-900 relative overflow-hidden"
+      className="py-20 bg-gradient-to-b from-white to-blue-50/20 dark:from-[#0a0a0a] dark:to-slate-900"
     >
-      {/* Background glow (dark mode only) */}
-      <div className="absolute inset-0 hidden dark:block dark:bg-[radial-gradient(circle_at_30%_50%,rgba(59,130,246,0.15),transparent_50%)]"></div>
-      <div className="absolute inset-0 hidden dark:block dark:bg-[radial-gradient(circle_at_70%_50%,rgba(139,92,246,0.15),transparent_50%)]"></div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="text-center mb-12"
         >
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-600 dark:text-blue-400 mb-3">
+            Contact
+          </p>
           <h2 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white mb-4">
-            Let&apos;s Build Something <span className="text-gradient">Amazing Together</span>
+            Let&apos;s discuss meaningful engineering work.
           </h2>
-          <p className="text-slate-500 dark:text-slate-400 text-lg max-w-2xl mx-auto">
-            Ready to turn your ideas into reality? Drop me a message and let&apos;s start creating!
+          <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto">
+            For roles, technical discussions, or collaboration, reach me through the professional profiles below.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Contact Information */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="space-y-6"
-          >
-            <div className="space-y-4">
-              {contactInfo.map((info, index) => (
-                <motion.a
-                  key={info.label}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
-                  transition={{ duration: 0.3, delay: 0.3 + index * 0.1 }}
-                  whileHover={{ scale: 1.02, y: -2 }}
-                  href={info.href}
-                  target={info.href.startsWith('http') ? '_blank' : undefined}
-                  rel={info.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="glass p-6 rounded-xl border border-blue-100/40 dark:border-white/10 hover:border-transparent hover:shadow-xl transition-all flex items-start gap-4 group block"
-                >
-                  <div className={`p-3 bg-gradient-to-r ${info.gradient} rounded-lg shadow-lg group-hover:scale-110 transition-transform`}>
-                    <info.icon className="text-white" size={24} />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-slate-800 dark:text-white mb-1 group-hover:text-gradient transition-colors">
-                      {info.label}
-                    </h4>
-                    <p className="text-slate-500 dark:text-slate-400 text-sm">
-                      {info.value}
-                    </p>
-                  </div>
-                </motion.a>
-              ))}
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ duration: 0.5, delay: 0.6 }}
-              className="glass p-6 rounded-xl border border-green-500/30"
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {contactLinks.map((link, index) => (
+            <motion.a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 16 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+              transition={{ duration: 0.4, delay: index * 0.1 }}
+              whileHover={{ y: -3 }}
+              className="group rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/60 p-7 shadow-sm hover:shadow-lg transition-all"
             >
-              <div className="flex items-start gap-3">
-                <span className="text-2xl">✨</span>
-                <div>
-                  <h4 className="font-semibold text-slate-800 dark:text-white mb-2">
-                    Open for Opportunities
-                  </h4>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Currently available for Machine Learning, Data Science, and Full-Stack Development roles. Let&apos;s discuss how we can work together!
-                  </p>
-                </div>
+              <div className="flex items-center justify-between mb-5">
+                <span className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-300">
+                  <link.icon size={24} />
+                </span>
+                <FiExternalLink className="text-slate-400 group-hover:text-blue-600 transition-colors" />
               </div>
-            </motion.div>
-          </motion.div>
-
-          {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-          >
-            <form onSubmit={handleSubmit} className="glass p-8 rounded-xl border border-blue-100/40 dark:border-white/10 space-y-6">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-2">
-                  Your Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 glass border-2 border-blue-200/40 dark:border-slate-600/50 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500"
-                  placeholder="John Doe"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-2">
-                  Your Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 glass border-2 border-blue-200/40 dark:border-slate-600/50 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500"
-                  placeholder="john@example.com"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-2">
-                  Your Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={6}
-                  className="w-full px-4 py-3 glass border-2 border-blue-200/40 dark:border-slate-600/50 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 resize-none"
-                  placeholder="Tell me about your project or idea..."
-                />
-              </div>
-
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 disabled:from-blue-400 disabled:to-purple-400 text-white rounded-lg font-medium transition-all shadow-lg hover:shadow-xl"
-              >
-                {isSubmitting ? (
-                  <>
-                    <motion.div
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-                    >
-                      ⚡
-                    </motion.div>
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    <FiSend size={20} />
-                    Send Message
-                  </>
-                )}
-              </motion.button>
-
-              {submitStatus === 'success' && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="p-4 glass bg-green-500/10 border-2 border-green-500/30 text-green-700 dark:text-green-400 rounded-lg"
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="text-xl">✅</span>
-                    <span className="font-medium">Message sent successfully! I&apos;ll get back to you soon.</span>
-                  </div>
-                </motion.div>
-              )}
-            </form>
-          </motion.div>
+              <h3 className="text-xl font-semibold text-slate-900 dark:text-white mb-1">{link.label}</h3>
+              <p className="text-sm font-medium text-blue-700 dark:text-blue-300 mb-3">{link.value}</p>
+              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{link.description}</p>
+            </motion.a>
+          ))}
         </div>
       </div>
     </section>
