@@ -2,28 +2,16 @@
 
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin, FiMail, FiDownload, FiArrowDown, FiArrowRight } from 'react-icons/fi';
-import { SiPython, SiPytorch, SiNextdotjs, SiTensorflow } from 'react-icons/si';
+import { FiGithub, FiLinkedin, FiArrowDown, FiArrowRight } from 'react-icons/fi';
+import { SiPython, SiPytorch, SiFastapi, SiDocker } from 'react-icons/si';
 import FloatingParticles from './FloatingParticles';
 
-const roles = [
-  'Machine Learning Engineer',
-  'Data Scientist',
-  'Full-Stack Developer',
-  'Emotion AI Specialist',
-];
-
+const roles = ['AI Engineer', 'Machine Learning Engineer', 'Generative AI Developer'];
 const techBadges = [
-  { icon: SiPython, label: 'Python', color: 'from-blue-400 to-blue-600' },
-  { icon: SiPytorch, label: 'PyTorch', color: 'from-orange-400 to-red-600' },
-  { icon: SiNextdotjs, label: 'Next.js', color: 'from-slate-600 to-slate-900' },
-  { icon: SiTensorflow, label: 'TensorFlow', color: 'from-orange-500 to-orange-600' },
-];
-
-const stats = [
-  { icon: '🎯', label: '91.3% Accuracy', value: '91.3%' },
-  { icon: '🚀', label: '9+ Projects', value: '9+' },
-  { icon: '💡', label: 'Open Source', value: 'Active' },
+  { icon: SiPython, label: 'Python' },
+  { icon: SiPytorch, label: 'PyTorch' },
+  { icon: SiFastapi, label: 'FastAPI' },
+  { icon: SiDocker, label: 'Docker' },
 ];
 
 export default function Hero() {
@@ -33,233 +21,82 @@ export default function Hero() {
 
   useEffect(() => {
     const role = roles[currentRole];
-    const typingSpeed = isDeleting ? 50 : 100;
-
     const timer = setTimeout(() => {
-      if (!isDeleting) {
-        if (displayText.length < role.length) {
-          setDisplayText(role.substring(0, displayText.length + 1));
-        } else {
-          setTimeout(() => setIsDeleting(true), 2000);
-        }
+      if (!isDeleting && displayText.length < role.length) {
+        setDisplayText(role.slice(0, displayText.length + 1));
+      } else if (!isDeleting) {
+        setIsDeleting(true);
+      } else if (displayText.length > 0) {
+        setDisplayText(role.slice(0, displayText.length - 1));
       } else {
-        if (displayText.length > 0) {
-          setDisplayText(role.substring(0, displayText.length - 1));
-        } else {
-          setIsDeleting(false);
-          setCurrentRole((prev) => (prev + 1) % roles.length);
-        }
+        setIsDeleting(false);
+        setCurrentRole((previous) => (previous + 1) % roles.length);
       }
-    }, typingSpeed);
-
+    }, isDeleting ? 45 : displayText.length === role.length ? 1500 : 85);
     return () => clearTimeout(timer);
   }, [displayText, isDeleting, currentRole]);
 
   const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section
-      id="home"
-      className="min-h-screen flex items-center justify-center relative overflow-hidden"
-    >
-      {/* Clean transparent background with soft color wash */}
+    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
       <div className="absolute inset-0 bg-white dark:bg-[#0a0a0a]">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(59,130,246,0.06),transparent_60%)]"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(139,92,246,0.06),transparent_60%)]"></div>
-        <div className="absolute inset-0 dark:bg-[radial-gradient(circle_at_20%_20%,rgba(59,130,246,0.15),transparent_50%)]"></div>
-        <div className="absolute inset-0 dark:bg-[radial-gradient(circle_at_80%_80%,rgba(139,92,246,0.15),transparent_50%)]"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(59,130,246,0.07),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(139,92,246,0.06),transparent_60%)]" />
       </div>
-
-      {/* Floating Particles */}
       <FloatingParticles />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24 relative z-10">
         <div className="text-center">
-          {/* Avatar with gradient border and initials */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-            className="mb-8 flex justify-center"
-          >
-            <div className="relative">
-              <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 animate-rotate opacity-75 blur-lg"></div>
-              <div className="relative w-40 h-40 rounded-full ring-4 ring-blue-500/30 dark:ring-blue-400/50 bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center">
-                <span className="text-6xl font-bold text-white">GMK</span>
-              </div>
-            </div>
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mb-7">
+            <span className="inline-flex rounded-full border border-blue-200 dark:border-blue-900 px-4 py-2 text-sm text-blue-700 dark:text-blue-300">
+              BSc Data Science Graduate · Pakistan
+            </span>
           </motion.div>
-
-          {/* Name and Title */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold mb-6">
-              <span className="text-slate-900 dark:text-white">Hi, I&apos;m </span>
-              <span className="text-gradient">
-                Ghulam Mustafa Keerio
-              </span>
-            </h1>
-          </motion.div>
-
-          {/* Typing effect role */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="h-16 mb-6"
-          >
-            <p className="text-2xl sm:text-3xl md:text-4xl">
-              <span className="text-gradient font-semibold">{displayText}</span>
-              <span className="text-blue-600 dark:text-blue-400 animate-pulse">|</span>
+          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
+            className="text-5xl sm:text-6xl md:text-7xl font-bold mb-6">
+            <span className="text-slate-900 dark:text-white">Ghulam Mustafa</span>
+            <span className="block text-gradient">Building practical AI systems.</span>
+          </motion.h1>
+          <div className="h-12 mb-5">
+            <p className="text-2xl sm:text-3xl font-semibold text-blue-700 dark:text-blue-300">
+              {displayText}<span className="animate-pulse">|</span>
             </p>
-          </motion.div>
-
-          {/* Description */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="text-lg sm:text-xl text-slate-500 dark:text-slate-400 mb-8 max-w-3xl mx-auto"
-          >
-            Building intelligent systems that understand human emotions with{' '}
-            <span className="font-semibold text-gradient">91.3% accuracy</span> in audio recognition
+          </div>
+          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 }}
+            className="text-lg sm:text-xl text-slate-600 dark:text-slate-400 mb-8 max-w-3xl mx-auto leading-relaxed">
+            I design and build AI-powered applications, machine-learning workflows, and backend services — from model experimentation to usable software.
           </motion.p>
-
-          {/* Tech badges */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            className="flex flex-wrap items-center justify-center gap-3 mb-8"
-          >
-            {techBadges.map((badge, index) => (
-              <motion.div
-                key={badge.label}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3, delay: 0.6 + index * 0.1 }}
-                whileHover={{ y: -5, scale: 1.05 }}
-                className="glass px-4 py-2 rounded-full flex items-center gap-2 hover:shadow-lg transition-shadow"
-              >
-                <badge.icon className={`text-lg bg-gradient-to-r ${badge.color} text-transparent bg-clip-text`} />
-                <span className="text-sm font-medium text-slate-600 dark:text-slate-300">
-                  {badge.label}
-                </span>
-              </motion.div>
+          <div className="flex flex-wrap justify-center gap-3 mb-10">
+            {techBadges.map(({ icon: Icon, label }) => (
+              <span key={label} className="glass px-4 py-2 rounded-full inline-flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
+                <Icon />{label}
+              </span>
             ))}
-          </motion.div>
-
-          {/* Stats bar */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.7 }}
-            className="flex flex-wrap items-center justify-center gap-4 mb-10"
-          >
-            {stats.map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3, delay: 0.8 + index * 0.1 }}
-                className="glass px-6 py-3 rounded-lg flex items-center gap-2"
-              >
-                <span className="text-2xl">{stat.icon}</span>
-                <div className="text-left">
-                  <div className="text-sm font-medium text-gradient">{stat.value}</div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400">{stat.label}</div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.9 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
-          >
-            <button
-              onClick={() => scrollToSection('#projects')}
-              className="group px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg font-medium transition-all shadow-lg hover:shadow-xl hover:scale-105 flex items-center gap-2"
-            >
-              View Projects
-              <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
+          </div>
+          <div className="flex flex-col sm:flex-row justify-center gap-4 mb-10">
+            <button onClick={() => scrollToSection('#projects')}
+              className="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition flex items-center justify-center gap-2">
+              Explore projects <FiArrowRight />
             </button>
-            <button
-              onClick={() => window.open('/cv.pdf', '_blank')}
-              className="group px-8 py-4 glass hover:bg-white/10 text-slate-800 dark:text-white border border-blue-200/60 dark:border-slate-600 rounded-lg font-medium transition-all hover:scale-105 flex items-center gap-2"
-            >
-              <FiDownload className="group-hover:translate-y-0.5 transition-transform" />
-              Download CV
+            <button onClick={() => scrollToSection('#contact')}
+              className="px-8 py-4 border border-slate-300 dark:border-slate-600 rounded-lg font-semibold text-slate-800 dark:text-white hover:border-blue-500 transition">
+              Get in touch
             </button>
-          </motion.div>
-
-          {/* Social links */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 1 }}
-            className="flex items-center justify-center gap-4"
-          >
-            <motion.a
-              whileHover={{ scale: 1.1, y: -2 }}
-              href="https://github.com/Ghulam-Mustafa-Keerio"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass p-4 rounded-lg hover:glow-blue transition-all"
-              aria-label="GitHub"
-            >
-              <FiGithub size={24} />
-            </motion.a>
-            <motion.a
-              whileHover={{ scale: 1.1, y: -2 }}
-              href="https://linkedin.com/in/ghulam-mustafa-keerio"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass p-4 rounded-lg hover:glow-blue transition-all"
-              aria-label="LinkedIn"
-            >
-              <FiLinkedin size={24} />
-            </motion.a>
-            <motion.a
-              whileHover={{ scale: 1.1, y: -2 }}
-              href="mailto:contact@ghulamkeerio.com"
-              className="glass p-4 rounded-lg hover:glow-purple transition-all"
-              aria-label="Email"
-            >
-              <FiMail size={24} />
-            </motion.a>
-          </motion.div>
+          </div>
+          <div className="flex justify-center gap-4">
+            <a href="https://github.com/Ghulam-Mustafa-Keerio" target="_blank" rel="noopener noreferrer"
+              aria-label="GitHub" className="glass p-4 rounded-lg"><FiGithub size={23} /></a>
+            <a href="https://www.linkedin.com/in/ghulammustafakeerio" target="_blank" rel="noopener noreferrer"
+              aria-label="LinkedIn" className="glass p-4 rounded-lg"><FiLinkedin size={23} /></a>
+          </div>
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 1.2 }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 cursor-pointer"
-        onClick={() => scrollToSection('#about')}
-      >
-        <motion.div
-          animate={{ y: [0, 12, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="flex flex-col items-center gap-2"
-        >
-          <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">Scroll Down</span>
-          <FiArrowDown className="text-slate-500 dark:text-slate-400" size={24} />
-        </motion.div>
-      </motion.div>
+      <button aria-label="Scroll to about section" onClick={() => scrollToSection('#about')}
+        className="absolute bottom-7 left-1/2 -translate-x-1/2 text-slate-500">
+        <FiArrowDown size={24} />
+      </button>
     </section>
   );
 }
