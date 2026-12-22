@@ -8,7 +8,7 @@ export interface Project {
   category: 'ml' | 'data-science' | 'full-stack' | 'research';
   tags: string[];
   metrics?: { label: string; value: string }[];
-  github: string;
+  github?: string; // omit for private repositories
   demo?: string;
   features: string[];
   technologies: string[];
@@ -45,7 +45,6 @@ export const projects: Project[] = [
     image: '/images/projects/multimodal-mood.jpg',
     category: 'research',
     tags: ['Multimodal AI', 'PyTorch', 'Transformers', 'FastAPI', 'Flet'],
-    github: 'https://github.com/Ghulam-Mustafa-Keerio/Multimodal_Mood_Detection-Task_Recommendation_System',
     features: [
       'Text, audio, and visual emotion inference',
       'Weighted multimodal fusion',

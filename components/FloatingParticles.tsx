@@ -2,16 +2,16 @@
 
 import { motion } from 'framer-motion';
 
+// Fixed values: Math.random() here would differ between server and client and break hydration.
+const colors = ['bg-blue-300', 'bg-purple-300', 'bg-indigo-300', 'bg-sky-300'];
 const particles = Array.from({ length: 12 }, (_, i) => ({
   id: i,
-  x: Math.random() * 100,
-  y: Math.random() * 100,
-  size: Math.random() * 4 + 2,
-  delay: Math.random() * 5,
-  duration: Math.random() * 12 + 10,
-  color: ['bg-blue-300', 'bg-purple-300', 'bg-indigo-300', 'bg-sky-300'][
-    Math.floor(Math.random() * 4)
-  ],
+  x: (i * 37 + 11) % 100,
+  y: (i * 53 + 7) % 100,
+  size: (i % 4) + 2,
+  delay: i % 5,
+  duration: 10 + ((i * 7) % 12),
+  color: colors[i % colors.length],
 }));
 
 export default function FloatingParticles() {
