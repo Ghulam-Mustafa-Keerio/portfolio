@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin, FiMail, FiHeart, FiArrowUp } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiHeart, FiArrowUp } from 'react-icons/fi';
 
 const socialLinks = [
   {
@@ -11,13 +11,8 @@ const socialLinks = [
   },
   {
     name: 'LinkedIn',
-    href: 'https://linkedin.com/in/ghulam-mustafa-keerio',
+    href: 'https://www.linkedin.com/in/ghulammustafakeerio',
     icon: FiLinkedin,
-  },
-  {
-    name: 'Email',
-    href: 'mailto:contact@ghulamkeerio.com',
-    icon: FiMail,
   },
 ];
 
@@ -58,10 +53,10 @@ export default function Footer() {
               GMK
             </motion.h3>
             <p className="text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
-              Machine Learning Engineer | Data Scientist | Full-Stack Developer
+              AI Engineer | Data Science Graduate
             </p>
             <p className="text-sm text-slate-500 dark:text-slate-400">
-              Building intelligent systems that understand human emotions
+              Building practical AI and data applications
             </p>
           </div>
 

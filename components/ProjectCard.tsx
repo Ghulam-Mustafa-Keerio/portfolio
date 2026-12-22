@@ -75,8 +75,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 
         {/* Stars/Language indicator (placeholder) */}
         <div className="absolute bottom-3 left-4 flex items-center gap-2 text-white/90 text-sm">
-          <span>⭐</span>
-          <span className="font-medium">Open Source</span>
+          <span className="font-medium">{project.github ? 'Public code' : 'Private code'}</span>
         </div>
       </div>
 
@@ -135,17 +134,23 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 
         {/* Footer with action buttons */}
         <div className="flex items-center gap-3">
-          <motion.a
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg font-medium transition-all shadow-md hover:shadow-lg text-sm"
-          >
-            <FiGithub size={16} />
-            <span>View Code</span>
-          </motion.a>
+          {project.github ? (
+            <motion.a
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg font-medium transition-all shadow-md hover:shadow-lg text-sm"
+            >
+              <FiGithub size={16} />
+              <span>View Code</span>
+            </motion.a>
+          ) : (
+            <span className="flex-1 text-center px-4 py-2.5 text-sm text-slate-500 dark:text-slate-400">
+              Private repository
+            </span>
+          )}
           {project.demo && (
             <motion.a
               whileHover={{ scale: 1.05 }}
